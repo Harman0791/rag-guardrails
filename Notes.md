@@ -1,0 +1,1 @@
+BM25 is fast and simple on CPU, easy to expalin. But i have less documents, faiss will be more handy with more documents
