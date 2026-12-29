@@ -41,7 +41,7 @@ for title in TITLES:
     short_text = " ".join(words[:MAX_WORDS])
 
     name = title.replace(" ","_")
-    link = "https://en.wikipedia.org/wiki"+ name
+    link = "https://en.wikipedia.org/wiki/"+ name
 
     file_path = OUT / (name + ".txt")
     file_path.write_text(link + "\n" + short_text, encoding="utf-8")
