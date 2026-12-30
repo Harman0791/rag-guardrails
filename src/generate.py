@@ -2,7 +2,7 @@ import requests
 from retrieve import load_chunks, build_index, search
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "qwen2.5:1.5b"
+MODEL = "gemma3:4b"
 
 def ask_model(prompt):
     body = {

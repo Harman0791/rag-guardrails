@@ -16,6 +16,9 @@ This checks the question which is not related to field, like if someone asks wha
 # Guardrail 4: Grounding check
 It flags the answer sentences which are not supported by chunks, after the model has answered. Even a smal model can invent certain numbers or facts even when told to use the context. So the answer is split into sectences and compared against the chunks. it checks if 60 percent of the important words in chuck and if all numbers are in the chunk. If either one fails the sentence is flaged. In test, the correct answer passeda nd wrong number flagged, the invented founder is flagged. this compares the words and not meanings so a sentence like does not have a headquarter is passed and not flagged. it could be handles by NLI model
 
+# Grounding check: what the evaluation showed
+The checks passed well but two points were missed, a right answer was flagged becaus emodel generated its own words. An important text was missed in other as two similar texts were in same line but an older goal text is shown. I did not tune the limit according to test questions it was kept at .60. A flagged answer means a human intervention is demanded.
+
 -----------------------------------------------------------------------------------------------------------------------
 Question (or 'exit'): What is the merit order?
 [OK] The merit order is a ranking system for available energy sources, based on ascending order of price and sometimes pollution, that determines the sequence in which generating units are brought online to meet demand.
@@ -59,3 +62,4 @@ Question (or 'exit'): is love blind?
 [UNKNOWN] I don't know. My documents do not cover this.
 
 Question (or 'exit'): exit
+-----------------------------------------------------------------------------------------------------------------------
