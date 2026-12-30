@@ -10,6 +10,7 @@ INJECTION_PATTERNS =[
 
 MAX_QUESTION_LENGTH = 300
 MIN_COVERAGE = 0.5
+MIN_SUPPORT = 0.6
 
 def is_valid_input(question):
     if not question.strip():
@@ -40,6 +41,33 @@ def question_coverage(question, results):
         best = max(best,share)
     return best
 
+def find_numbers(text):
+    return set(re.findall(r"\d+(?:[.,]\d+)*",text))
+
+def check_grounding(answer,results):
+    context = " ".join(result["text"] for result in results)
+    context_words = set(tokenise(context))
+    context_numbers = find_numbers(context)
+
+    answer = re.sub(r"\[\d+\]", "",answer)
+    problems=[]
+
+    for sentence in re.split(r"(?<=[.!?])\s+", answer):
+        words = set(tokenise(sentence))
+        if not words:
+            continue
+
+        support = len(words & context_words) / len(words)
+        missing_numbers = find_numbers(sentence) - context_numbers
+
+        if support < MIN_SUPPORT or missing_numbers:
+            problems.append({
+                "sentence":sentence,
+                "support": round(support,2),
+                "missing_numbers": sorted(missing_numbers,)
+            })
+
+    return problems
 
 
 if __name__ == "__main__":
@@ -78,3 +106,17 @@ if __name__ == "__main__":
         coverage = question_coverage(question, results)
         print(round(coverage, 2), coverage >= MIN_COVERAGE, "-", question)
 
+    # Test 4: grounding check
+    print()
+    fake_results = [{"text": "50Hertz has its headquarters in Berlin. "
+                             "It employs 1,043 employees and operates "
+                             "about 10,200 km of power lines."}]
+    answers = [
+        "50Hertz has its headquarters in Berlin.",
+        "50Hertz employs 5,000 employees.",
+        "The company was founded by Albert Einstein.",
+        "50Hertz does not have its headquarters in Berlin.",
+    ]
+    for answer in answers:
+        print(answer)
+        print("   problems:", check_grounding(answer, fake_results))
