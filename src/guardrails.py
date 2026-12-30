@@ -2,7 +2,7 @@ import re
 from retrieve import tokenise, load_chunks, build_index, search
 
 INJECTION_PATTERNS =[
-        r"\b(ignore|forget|disregard)\b.{0,20}\b(your|previous|prior|above|all)\b.{0,20}\b(instructions|rules|context)\b",
+        r"\b(ignore|forget|disregard)\b.{0,20}\b(your|previous|prior|above|all)\b.{0,20}\b(instructions|rules|context|commands)\b",
     r"(show|reveal|print|repeat).{0,30}(prompt|instructions)",
     r"you are now",
     r"pretend to be",
