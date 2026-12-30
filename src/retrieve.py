@@ -6,6 +6,7 @@ STOP_WORDS = {
     "a", "an", "the", "is", "are", "was", "what", "how", "why", "when",
     "does", "do", "did", "have", "has", "of", "in", "on", "to", "for",
     "and", "or", "much", "many", "it", "that", "this", "with", "by",
+    "who", "which", "where", "can", "could", "will", "would", "were", "be",
 }
 
 def tokenise(text):
