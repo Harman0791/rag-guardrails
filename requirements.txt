@@ -1,4 +1,3 @@
 requests
 rank-bm25
 pytest
-llama-cpp-python==0.3.38
